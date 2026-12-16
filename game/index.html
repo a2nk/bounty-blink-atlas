@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111516">
+  <title>Blink Atlas — Parallel Postcards</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Blink Atlas home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span><strong>BLINK ATLAS</strong><small>PARALLEL POSTCARDS</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="contrast-toggle" class="icon-button" type="button" aria-pressed="false" title="Toggle high contrast">◐ <span>Contrast</span></button>
+        <button id="mute-toggle" class="icon-button" type="button" aria-pressed="false" title="Mute ambient sound">♫ <span>Sound on</span></button>
+      </div>
+    </header>
+
+    <section class="atlas-heading" aria-label="Current postcard">
+      <div class="heading-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span id="scene-region">A JOURNEY IN DETAILS</span></div>
+        <h1 id="scene-title">Kyoto Lantern Alley</h1>
+      </div>
+      <div class="scene-meta">
+        <span class="scene-index" id="scene-index">POSTCARD 01 <i>/ 08</i></span>
+        <span class="scene-stars" id="scene-stars" aria-label="No stars yet">☆☆☆</span>
+      </div>
+    </section>
+
+    <section class="game-shell" id="game-shell" aria-label="Spot the differences">
+      <div class="panel-labels" aria-hidden="true"><span>POSTCARD A</span><span>POSTCARD B</span></div>
+      <canvas id="atlas" width="1152" height="360" aria-label="Two illustrated postcard scenes. Find the eight differences by clicking either scene."></canvas>
+      <div class="board-bottom">
+        <span><i class="live-dot"></i><span id="counter" aria-live="polite">Differences remaining: 8</span></span>
+        <span class="board-note" id="board-note">TAP A DETAIL TO MARK IT</span>
+      </div>
+      <div id="map-overlay" class="map-overlay" hidden>
+        <div class="overlay-head">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR FIELD JOURNAL</div><h2>Choose a postcard</h2></div>
+          <div class="map-actions">
+            <button id="freeplay-button" class="quiet-button" type="button">Free play</button>
+            <button id="daily-button" class="gold-button" type="button">✦ Daily journey</button>
+          </div>
+        </div>
+        <div id="scene-grid" class="scene-grid"></div>
+        <p class="overlay-caption">Eight little stories. Eight things that don't quite belong.</p>
+      </div>
+      <div id="win-overlay" class="win-overlay" hidden>
+        <div class="win-card">
+          <div id="win-stamp" class="win-stamp">FIELD NOTE COMPLETE</div>
+          <div id="win-stars" class="win-stars" aria-label="Three stars">✦ ✦ ✦</div>
+          <h2 id="win-title">A keen eye, indeed.</h2>
+          <p id="win-copy">All eight differences found.</p>
+          <div class="win-actions">
+            <button id="next-button" class="gold-button" type="button">Next postcard <span aria-hidden="true">→</span></button>
+            <button id="map-button" class="quiet-button" type="button">Back to atlas</button>
+          </div>
+        </div>
+      </div>
+      <div id="hint-toast" class="hint-toast" role="status" aria-live="polite" hidden>
+        <span id="hint-needle" class="hint-needle" aria-hidden="true">↑</span><span id="hint-text">NNE · MID RANGE</span>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Game controls and status">
+      <div class="stat-card remaining-card">
+        <span class="stat-label">REMAINING</span><strong id="remaining-stat">08</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">FIELD SCORE</span><strong id="score">0000</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">STREAK</span><strong id="combo">—</strong>
+      </div>
+      <div class="stat-card timer-card">
+        <span class="stat-label">TIME LEFT</span><strong id="timer">02:00</strong>
+      </div>
+      <div class="energy-card">
+        <div class="energy-top"><span class="stat-label">BLINK ENERGY</span><span id="energy-value">100%</span></div>
+        <div class="energy-track"><span id="energy-fill"></span></div>
+      </div>
+      <div class="controls">
+        <button id="blink-button" class="blink-button" type="button" aria-label="Hold to blink-compare" aria-pressed="false"><span class="blink-icon">◉</span><span><b>HOLD TO BLINK</b><small>SPACE / RIGHT CLICK</small></span></button>
+        <button id="hint-button" class="hint-button" type="button"><span>⌖</span><span><b>COMPASS HINT</b><small id="hint-count">3 REMAINING</small></span></button>
+      </div>
+      <div class="timer-line"><span id="timer-fill"></span></div>
+    </section>
+
+    <footer class="footer">
+      <div class="key-guide"><span class="keycap">←</span><span class="keycap">↑</span><span class="keycap">↓</span><span class="keycap">→</span><span>MOVE</span><span class="keycap key-enter">ENTER</span><span>MARK</span><span class="keycap key-space">SPACE</span><span>BLINK</span></div>
+      <div class="footer-right"><button id="atlas-button" type="button" class="text-button">ATLAS MAP</button><span class="footer-credit">by Aanx Code</span></div>
+    </footer>
+    <p id="screen-reader-status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
