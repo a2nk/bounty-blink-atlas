@@ -1,5 +1,9 @@
 # Blink Atlas: Parallel Postcards
 
+![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)
+![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/a2nk/bounty-blink-atlas/rank.svg)
+![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/a2nk/bounty-blink-atlas/reward.svg)
+
 A quiet, hand-illustrated journey through eight places: Kyoto, Santorini, Marrakech, Reykjavik, Venice, the Sahara, the Alps, and Bali. Each postcard is drawn in code, then redrawn with eight carefully placed details changed. Look closely, trust your compass, and blink only when you need to.
 
 ## How to play
